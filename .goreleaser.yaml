@@ -1,0 +1,47 @@
+version: 2
+
+builds:
+  - main: ./cmd/quackgate
+    binary: quackgate
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    ignore:
+      - goos: windows
+        goarch: arm64
+    ldflags:
+      - -s -w
+      - -X github.com/quackgate/quackgate/internal/version.Version={{.Version}}
+      - -X github.com/quackgate/quackgate/internal/version.Commit={{.Commit}}
+      - -X github.com/quackgate/quackgate/internal/version.BuildTime={{.Date}}
+
+archives:
+  - formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+dockers:
+  - image_templates:
+      - ghcr.io/quackgate/quackgate:{{ .Tag }}-amd64
+      - ghcr.io/quackgate/quackgate:latest-amd64
+    dockerfile: Dockerfile
+    use: buildx
+    goos: linux
+    goarch: amd64
+  - image_templates:
+      - ghcr.io/quackgate/quackgate:{{ .Tag }}-arm64
+      - ghcr.io/quackgate/quackgate:latest-arm64
+    dockerfile: Dockerfile
+    use: buildx
+    goos: linux
+    goarch: arm64
+
+release:
+  github:
+    owner: quackgate
+    name: quackgate

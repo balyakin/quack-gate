@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quackgate-config
+data:
+  quackgate.yaml: |
+    listen: ":7494"
+    public_url: "https://quackgate.example.com"
+    upstream:
+      url: "http://duckdb-quack.default.svc.cluster.local:9494"
+      health_path: "/"
+      timeout: "30s"
+    gateway:
+      audit_only: false
+      trusted_proxies: ["10.0.0.0/8"]
+      allowed_ips: []
+      request_id_header: "X-QuackGate-Request-Id"
+      preserve_trace_headers: true
+      rate_limit:
+        enabled: true
+        requests_per_minute: 600
+        burst: 60
+      cors:
+        enabled: false
+        allowed_origins: []
+        allowed_methods: ["POST", "GET", "OPTIONS"]
+        allowed_headers: ["Authorization", "Content-Type", "X-Requested-With"]
+    auth:
+      mode: "static"
+      tokens: []
+      token_file: "/etc/quackgate-secrets/tokens.yaml"
+    policy:
+      mode: "enforce"
+      profile: "read_only"
+      unknown_operation: "deny"
+      read_operations: ["SELECT", "FROM", "WITH", "EXPLAIN", "DESCRIBE", "SHOW", "SUMMARIZE"]
+      write_operations: ["INSERT", "UPDATE", "DELETE", "MERGE", "CREATE", "ALTER", "COPY"]
+      dangerous_operations: ["DROP", "ATTACH", "DETACH", "INSTALL", "LOAD", "SET", "RESET", "CREATE_SECRET"]
+      custom_allowed_operations: []
+    audit:
+      file: "/var/log/quackgate/audit.log"
+      flush_interval: "1s"
+    admin:
+      enabled: true
+      listen_path: "/admin"
+      token: "replace-with-secret-managed-config"
+    tls:
+      enabled: false
+      cert: ""
+      key: ""

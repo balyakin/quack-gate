@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="QuackGate logo">
+  <rect width="128" height="128" rx="24" fill="#102a43"/>
+  <path d="M24 72c0-22 18-40 40-40h16c13 0 24 11 24 24v10h-18V56c0-3-3-6-6-6H64c-12 0-22 10-22 22s10 22 22 22h40v18H64c-22 0-40-18-40-40z" fill="#f7c948"/>
+  <path d="M72 63h38l-14 13h-24z" fill="#ffef9a"/>
+  <circle cx="70" cy="55" r="5" fill="#102a43"/>
+  <path d="M36 88h22v14H36z" fill="#d9e2ec"/>
+</svg>

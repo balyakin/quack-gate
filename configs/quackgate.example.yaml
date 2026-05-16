@@ -1,0 +1,55 @@
+listen: ":7494"
+public_url: "http://localhost:7494"
+
+upstream:
+  url: "http://localhost:9494"
+  health_path: "/"
+  timeout: "30s"
+
+gateway:
+  audit_only: false
+  trusted_proxies:
+    - "127.0.0.1/32"
+  allowed_ips: []
+  request_id_header: "X-QuackGate-Request-Id"
+  preserve_trace_headers: true
+  rate_limit:
+    enabled: true
+    requests_per_minute: 600
+    burst: 60
+  cors:
+    enabled: false
+    allowed_origins: []
+    allowed_methods: ["POST", "GET", "OPTIONS"]
+    allowed_headers: ["Authorization", "Content-Type", "X-Requested-With"]
+
+auth:
+  mode: "static"
+  tokens:
+    - token: "qg_alice_0123456789abcdef0123456789abcdef"
+      user: "alice"
+      expires_at: ""
+  token_file: ""
+
+policy:
+  mode: "enforce"
+  profile: "read_only"
+  unknown_operation: "deny"
+  read_operations: ["SELECT", "FROM", "WITH", "EXPLAIN", "DESCRIBE", "SHOW", "SUMMARIZE"]
+  write_operations: ["INSERT", "UPDATE", "DELETE", "MERGE", "CREATE", "ALTER", "COPY"]
+  dangerous_operations: ["DROP", "ATTACH", "DETACH", "INSTALL", "LOAD", "SET", "RESET", "CREATE_SECRET"]
+  custom_allowed_operations: []
+
+audit:
+  file: "audit.log"
+  flush_interval: "1s"
+
+admin:
+  enabled: true
+  listen_path: "/admin"
+  token: "qg_admin_http_0123456789abcdef0123456789abcdef"
+
+tls:
+  enabled: false
+  cert: ""
+  key: ""

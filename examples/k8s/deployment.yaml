@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quackgate
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: quackgate
+  template:
+    metadata:
+      labels:
+        app: quackgate
+    spec:
+      containers:
+        - name: quackgate
+          image: ghcr.io/quackgate/quackgate:v0.1.0
+          args: ["serve", "--config", "/etc/quackgate/quackgate.yaml"]
+          ports:
+            - containerPort: 7494
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: 7494
+          volumeMounts:
+            - name: config
+              mountPath: /etc/quackgate
+              readOnly: true
+            - name: tokens
+              mountPath: /etc/quackgate-secrets
+              readOnly: true
+            - name: audit
+              mountPath: /var/log/quackgate
+      volumes:
+        - name: config
+          configMap:
+            name: quackgate-config
+        - name: tokens
+          secret:
+            secretName: quackgate-tokens
+        - name: audit
+          emptyDir: {}

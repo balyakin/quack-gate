@@ -1,0 +1,18 @@
+name: Bug report
+description: Report a QuackGate bug
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Include config snippets without secrets.
+    validations:
+      required: true
